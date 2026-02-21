@@ -14,7 +14,7 @@ jobs:
       - name: Validate tag format
         run: |
           tag="${GITHUB_REF_NAME}"
-          if ! echo "$tag" | grep -E '^v[0-9]{4}\.[0-9]{1,2}\.[0-9]{1,2}(-[0-9]+)?$' >/dev/null; then
+          if ! echo "$tag" | grep -E '^v[0-9]{4}\.[0-9]{1,2}\.[0-9]{1,2}(-[0-9A-Za-z]+)?$' >/dev/null; then
             echo "Invalid tag: $tag"
             exit 1
           fi

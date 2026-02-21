@@ -1,6 +1,6 @@
 [package]
 name = "samtest-macros"
-version = "2026.2.21"
+version = "2026.2.21-a"
 edition = "2024"
 
 [lib]

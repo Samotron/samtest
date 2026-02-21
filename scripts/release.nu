@@ -1,11 +1,49 @@
 #!/usr/bin/env nu
 
-def main [version?: string, release?: int] {
+def main [version?: string, suffix?: string] {
   let base_version = if $version == null { (date now | format date "%Y.%-m.%-d") } else { $version }
-  let v = if $version == null and $release != null { $"($base_version)-($release)" } else if $version != null and $release != null and ($base_version | str contains "-") == false { $"($base_version)-($release)" } else { $base_version }
+  let base_tag = (date now | format date "%Y.%m.%d")
+  let resolved_suffix = if $suffix != null {
+    $suffix
+  } else if $version == null {
+    let tags = (^git tag --list $"v($base_tag)*" | lines)
+    if ($tags | is-empty) { null } else {
+      let suffixes = ($tags
+        | each { |t|
+            let rest = ($t | str replace $"v($base_tag)" "")
+            if $rest == "" { null } else if ($rest | str starts-with "-") { $rest | str substring 1.. } else { null }
+          }
+        | where { |s| $s != null }
+      )
+      let alphabet = "abcdefghijklmnopqrstuvwxyz"
+      let letter_suffixes = ($suffixes
+        | each { |s| $s | str downcase }
+        | where { |s| ($s | str length) == 1 and ($alphabet | str contains $s) }
+      )
+      if ($letter_suffixes | is-empty) {
+        "a"
+      } else {
+        let indexes = ($letter_suffixes | each { |s| $alphabet | str index-of $s })
+        let max_index = ($indexes | math max)
+        if $max_index == 25 {
+          error make { msg: $"Daily tag suffix exhausted for ($base_tag). Use --suffix." }
+        } else {
+          let start = $max_index + 1
+          let end = $start + 1
+          $alphabet | str substring $start..$end
+        }
+      }
+    }
+  } else {
+    null
+  }
+  let v = if $resolved_suffix != null and ($base_version | str contains "-") == false {
+    $"($base_version)-($resolved_suffix)"
+  } else {
+    $base_version
+  }
   let tag = if $version == null {
-    let base_tag = (date now | format date "%Y.%m.%d")
-    if $release != null { $"v($base_tag)-($release)" } else { $"v($base_tag)" }
+    if $resolved_suffix != null { $"v($base_tag)-($resolved_suffix)" } else { $"v($base_tag)" }
   } else {
     $"v($v)"
   }
