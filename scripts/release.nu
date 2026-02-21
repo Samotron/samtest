@@ -1,7 +1,7 @@
 #!/usr/bin/env nu
 
 def main [version?: string] {
-  let v = if $version == null { (date now | format date "%Y.%m.%d") } else { $version }
+  let v = if $version == null { (date now | format date "%Y.%-m.%-d") } else { $version }
   let tag = $"v($v)"
 
   print $"Releasing version ($v)"
@@ -28,13 +28,13 @@ def main [version?: string] {
 }
 
 def update_version [path: string, version: string] {
-  let content = (open $path)
+  let content = (open --raw $path)
   let updated = ($content | str replace -r 'version = "[^"]+"' $'version = "($version)"')
   $updated | save -f $path
 }
 
 def update_dep_version [path: string, name: string, version: string] {
-  let content = (open $path)
+  let content = (open --raw $path)
   let pattern = $'($name) = \{[^\}]*version = "[^"]+"[^\}]*\}'
   let replacement = $'($name) = { path = "../($name)", version = "($version)" }'
   let updated = ($content | str replace -r $pattern $replacement)

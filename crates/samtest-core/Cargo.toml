@@ -1,6 +1,6 @@
 [package]
 name = "samtest-core"
-version = "0.1.0"
+version = "2026.2.21"
 edition = "2024"
 
 [dependencies]
