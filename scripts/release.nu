@@ -2,7 +2,7 @@
 
 def main [version?: string] {
   let v = if $version == null { (date now | format date "%Y.%-m.%-d") } else { $version }
-  let tag = $"v($v)"
+  let tag = if $version == null { $"v((date now | format date "%Y.%m.%d"))" } else { $"v($version)" }
 
   print $"Releasing version ($v)"
 
