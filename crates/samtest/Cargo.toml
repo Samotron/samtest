@@ -1,0 +1,11 @@
+[package]
+name = "samtest"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+samtest-core = { path = "../samtest-core", version = "0.1.0" }
+samtest-macros = { path = "../samtest-macros", version = "0.1.0" }
+
+[dev-dependencies]
+samtest = { path = "." }

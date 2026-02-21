@@ -1,0 +1,12 @@
+[workspace]
+members = [
+    "crates/samtest-cli",
+    "crates/samtest-core",
+    "crates/samtest-macros",
+    "crates/samtest",
+]
+exclude = [
+    "examples/example-project",
+    "examples/test-files",
+]
+resolver = "2"
