@@ -510,7 +510,7 @@ dependencies = [
 
 [[package]]
 name = "samtest"
-version = "2026.2.21-a"
+version = "2026.2.21-bc"
 dependencies = [
  "samtest",
  "samtest-core",
@@ -519,7 +519,7 @@ dependencies = [
 
 [[package]]
 name = "samtest-cli"
-version = "2026.2.21-a"
+version = "2026.2.21-bc"
 dependencies = [
  "anyhow",
  "camino",
@@ -534,7 +534,7 @@ dependencies = [
 
 [[package]]
 name = "samtest-core"
-version = "2026.2.21-a"
+version = "2026.2.21-bc"
 dependencies = [
  "regex",
  "serde",
@@ -544,7 +544,7 @@ dependencies = [
 
 [[package]]
 name = "samtest-macros"
-version = "2026.2.21-a"
+version = "2026.2.21-bc"
 dependencies = [
  "proc-macro2",
  "quote",

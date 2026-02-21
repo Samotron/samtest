@@ -1,11 +1,16 @@
 [package]
 name = "samtest"
-version = "2026.2.21-a"
+version = "2026.2.21-bc"
 edition = "2024"
+description = "Vitest-inspired testing for Rust."
+license = "MIT"
+repository = "https://github.com/Samotron/samtest"
+homepage = "https://github.com/Samotron/samtest"
+documentation = "https://github.com/Samotron/samtest"
 
 [dependencies]
-samtest-core = { path = "../samtest-core", version = "2026.2.21-a" }
-samtest-macros = { path = "../samtest-macros", version = "2026.2.21-a" }
+samtest-core = { path = "../samtest-core", version = "2026.2.21-bc" }
+samtest-macros = { path = "../samtest-macros", version = "2026.2.21-bc" }
 
 [dev-dependencies]
 samtest = { path = "." }

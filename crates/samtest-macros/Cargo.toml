@@ -1,7 +1,12 @@
 [package]
 name = "samtest-macros"
-version = "2026.2.21-a"
+version = "2026.2.21-bc"
 edition = "2024"
+description = "Proc macros for the Samtest DSL."
+license = "MIT"
+repository = "https://github.com/Samotron/samtest"
+homepage = "https://github.com/Samotron/samtest"
+documentation = "https://github.com/Samotron/samtest"
 
 [lib]
 proc-macro = true

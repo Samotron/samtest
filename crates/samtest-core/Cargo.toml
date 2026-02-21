@@ -1,7 +1,12 @@
 [package]
 name = "samtest-core"
-version = "2026.2.21-a"
+version = "2026.2.21-bc"
 edition = "2024"
+description = "Internal core for Samtest."
+license = "MIT"
+repository = "https://github.com/Samotron/samtest"
+homepage = "https://github.com/Samotron/samtest"
+documentation = "https://github.com/Samotron/samtest"
 
 [dependencies]
 regex = "1"

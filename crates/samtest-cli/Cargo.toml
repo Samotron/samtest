@@ -1,7 +1,12 @@
 [package]
 name = "samtest-cli"
-version = "2026.2.21-a"
+version = "2026.2.21-bc"
 edition = "2024"
+description = "CLI runner for the Samtest framework."
+license = "MIT"
+repository = "https://github.com/Samotron/samtest"
+homepage = "https://github.com/Samotron/samtest"
+documentation = "https://github.com/Samotron/samtest"
 
 [[bin]]
 name = "samtest"
@@ -13,7 +18,7 @@ clap = { version = "4", features = ["derive"] }
 notify = "6"
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
-samtest-core = { path = "../samtest-core", version = "2026.2.21-a" }
+samtest-core = { path = "../samtest-core", version = "2026.2.21-bc" }
 camino = "1"
 cargo_metadata = "0.18"
 tempfile = "3"
