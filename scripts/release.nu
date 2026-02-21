@@ -1,8 +1,14 @@
 #!/usr/bin/env nu
 
-def main [version?: string] {
-  let v = if $version == null { (date now | format date "%Y.%-m.%-d") } else { $version }
-  let tag = if $version == null { $"v((date now | format date "%Y.%m.%d"))" } else { $"v($version)" }
+def main [version?: string, release?: int] {
+  let base_version = if $version == null { (date now | format date "%Y.%-m.%-d") } else { $version }
+  let v = if $version == null and $release != null { $"($base_version)-($release)" } else if $version != null and $release != null and ($base_version | str contains "-") == false { $"($base_version)-($release)" } else { $base_version }
+  let tag = if $version == null {
+    let base_tag = (date now | format date "%Y.%m.%d")
+    if $release != null { $"v($base_tag)-($release)" } else { $"v($base_tag)" }
+  } else {
+    $"v($v)"
+  }
 
   print $"Releasing version ($v)"
 
